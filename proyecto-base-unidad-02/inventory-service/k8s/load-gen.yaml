@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: load-gen
+spec:
+  restartPolicy: Never
+  containers:
+  - name: load-gen
+    image: busybox
+    command: ["sh", "-c"]
+    args:
+    - 'while true; do TS=$(date +%H:%M:%S); RESULT=$(wget -q -T 2 -O- http://inventory-service/v1/inventory 2>&1 || echo error); echo "[$TS] $RESULT"; sleep 1; done'
